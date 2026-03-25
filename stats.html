@@ -750,6 +750,10 @@ async function init() {
   renderHeader({titulo:'Escuela de Pádel',subtitulo:'Estadísticas',icono:'icons/stats.png',botonDerecho:null});
   renderNav('stats');
   await cargar();
+
+  // ── Inicializar selects custom ──
+  nselInit('sel-mes');
+  nselInit('sel-anio');
 }
 function abrirInfo() {
   openSheet('sh-info-pagina');

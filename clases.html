@@ -931,6 +931,15 @@ async function init(){
   _grupos.forEach(g=>{sg.innerHTML+=`<option value="${g.id}">${g.nombre}</option>`;sf.innerHTML+=`<option value="${g.id}">${g.nombre}</option>`;});
   sf.innerHTML += `<option value="__sin_grupo__">Sin grupo</option>`;
   await Promise.all([cargar(),cargarEjercicios()]);
+
+  // ── Inicializar selects custom ──
+  nselInit('filtro-dia');
+  nselInit('filtro-mes');
+  nselInit('filtro-anio');
+  nselInit('filtro-estado');
+  nselInit('filtro-grupo');
+  nselInit('cl-grupo');
+  nselInit('cl-duracion');
 }
 
 function _diffMin(h1, h2){

@@ -378,6 +378,11 @@ async function init() {
   fillFiltroNivel();
 
   await cargar();
+
+  // ── Inicializar selects custom ──
+  nselInit('filtro-cat');
+  nselInit('filtro-niv');
+  nselInit('ej-dur');
 }
 function abrirInfo() {
   openSheet('sh-info-pagina');

@@ -545,6 +545,9 @@ async function init() {
   showLoading('lista-torneos');
   [_torneos, _alumnos] = await Promise.all([getTorneos(), getAlumnos()]);
   filtrar();
+
+  // ── Inicializar selects custom ──
+  nselInit('to-tipo');
 }
 init();
 </script>

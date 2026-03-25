@@ -456,6 +456,11 @@ async function init() {
   actualizarFiltrosNivel();
 
   await Promise.all([cargarGrupos(), cargar()]);
+
+  // ── Inicializar selects custom ──
+  nselInit('filtro-nivel');
+  nselInit('filtro-grupo');
+  nselInit('al-grupo');
 }
 
 function abrirInfo() {

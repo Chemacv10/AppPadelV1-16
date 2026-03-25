@@ -683,3 +683,135 @@ document.addEventListener('click', e => {
     });
   }
 });
+
+// ══════════════════════════════════════════════════════════════
+//  NSEL — Select nativo estilado como csel
+//  Uso: nselInit('id-del-select')
+//  El <select> original queda oculto como fuente de verdad.
+//  Cuando el <select> cambia su innerHTML, llamar nselSync('id').
+// ══════════════════════════════════════════════════════════════
+
+function nselInit(selId) {
+  const sel = document.getElementById(selId);
+  if (!sel || sel._nselDone) return;
+  sel._nselDone = true;
+
+  // Ocultar el select nativo
+  sel.style.display = 'none';
+
+  // Crear el wrapper si no existe ya
+  let wrap = document.getElementById(selId + '-nsel');
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.id = selId + '-nsel';
+    wrap.className = 'nsel-wrap';
+    sel.parentNode.insertBefore(wrap, sel);
+  }
+
+  _nselBuild(selId);
+
+  // Observer: cuando el select cambie su options, re-sincronizar
+  const obs = new MutationObserver(() => _nselBuild(selId));
+  obs.observe(sel, { childList: true, subtree: true, characterData: true });
+
+  // También escuchar cambios de value programáticos
+  const origDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  if (origDesc) {
+    try {
+      Object.defineProperty(sel, 'value', {
+        get() { return origDesc.get.call(this); },
+        set(v) {
+          origDesc.set.call(this, v);
+          setTimeout(() => _nselBuild(selId), 0);
+        },
+        configurable: true
+      });
+    } catch(e) {}
+  }
+}
+
+function _nselBuild(selId) {
+  const sel  = document.getElementById(selId);
+  const wrap = document.getElementById(selId + '-nsel');
+  if (!sel || !wrap) return;
+
+  const opts   = Array.from(sel.options);
+  const curVal = sel.value;
+  const curTxt = opts.find(o => o.value === curVal)?.text || opts[0]?.text || '—';
+
+  wrap.innerHTML = `
+    <div class="nsel-trigger" onclick="nselToggle('${selId}')">
+      <div class="nsel-label" id="${selId}-nsel-lbl">${curTxt}</div>
+      <div class="nsel-arrow" id="${selId}-nsel-arrow">▼</div>
+    </div>
+    <div class="nsel-drop" id="${selId}-nsel-drop" style="display:none">
+      ${opts.map(o => `
+        <div class="nsel-item${o.value === curVal ? ' nsel-sel' : ''}"
+             onclick="nselPick('${selId}','${o.value.replace(/'/g,"\'")}',this)">
+          <div class="nsel-radio"></div>
+          <div class="nsel-lbl">${o.text}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function nselToggle(selId) {
+  const drop  = document.getElementById(selId + '-nsel-drop');
+  const arrow = document.getElementById(selId + '-nsel-arrow');
+  if (!drop) return;
+  const open = drop.style.display === 'none';
+  // Cerrar todos los demás nsel abiertos
+  document.querySelectorAll('.nsel-drop').forEach(d => {
+    if (d !== drop) {
+      d.style.display = 'none';
+      const otherId = d.id.replace('-nsel-drop','');
+      const otherArrow = document.getElementById(otherId + '-nsel-arrow');
+      if (otherArrow) otherArrow.style.transform = '';
+    }
+  });
+  drop.style.display = open ? 'block' : 'none';
+  arrow.style.transform = open ? 'rotate(180deg)' : '';
+}
+
+function nselPick(selId, val, itemEl) {
+  const sel  = document.getElementById(selId);
+  const drop = document.getElementById(selId + '-nsel-drop');
+  const lbl  = document.getElementById(selId + '-nsel-lbl');
+  const arrow = document.getElementById(selId + '-nsel-arrow');
+  if (!sel) return;
+
+  // Update native select value
+  sel.value = val;
+
+  // Update label
+  const opts = Array.from(sel.options);
+  const txt = opts.find(o => o.value === val)?.text || '—';
+  if (lbl) lbl.textContent = txt;
+
+  // Update selected state
+  drop.querySelectorAll('.nsel-item').forEach(i => i.classList.remove('nsel-sel'));
+  if (itemEl) itemEl.classList.add('nsel-sel');
+
+  // Close
+  drop.style.display = 'none';
+  if (arrow) arrow.style.transform = '';
+
+  // Fire change event so existing onchange handlers work
+  sel.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+// Cerrar nsel al pulsar fuera
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nsel-wrap')) {
+    document.querySelectorAll('.nsel-drop').forEach(d => {
+      d.style.display = 'none';
+      const otherId = d.id.replace('-nsel-drop','');
+      const otherArrow = document.getElementById(otherId + '-nsel-arrow');
+      if (otherArrow) otherArrow.style.transform = '';
+    });
+  }
+});
+
+// nselSync: llamar tras cambiar innerHTML de un select para re-renderizar
+function nselSync(selId) {
+  setTimeout(() => _nselBuild(selId), 0);
+}

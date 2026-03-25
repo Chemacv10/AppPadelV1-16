@@ -668,3 +668,29 @@ nav, .nav {
 .ltab.active{ color: var(--azul); border-bottom-color: var(--azul); }
 .btn-login  { width: 100%; padding: 13px; background: var(--azul); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 4px; box-shadow: 0 4px 14px rgba(37,99,235,.3); }
 .btn-login:hover { background: #1d4ed8; }
+
+/* ── NSEL — select nativo estilado ── */
+.nsel-wrap    { position: relative; }
+.nsel-trigger { display: flex; align-items: center; justify-content: space-between;
+                background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 12px;
+                padding: 10px 14px; cursor: pointer; min-height: 44px; user-select: none; }
+.nsel-label   { font-size: 13px; font-weight: 800; color: #1e3a8a; flex: 1; }
+.nsel-arrow   { font-size: 10px; color: #2563eb; font-weight: 900; margin-left: 6px;
+                transition: transform .2s; }
+.nsel-drop    { position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+                background: #fff; border: 2px solid #bfdbfe; border-radius: 12px;
+                z-index: 300; box-shadow: 0 8px 24px rgba(15,23,42,.14);
+                overflow: hidden; max-height: 240px; overflow-y: auto; }
+.nsel-item    { display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+                border-bottom: 1px solid #dbeafe; cursor: pointer; transition: background .1s; }
+.nsel-item:last-child { border-bottom: none; }
+.nsel-item:hover:not(.nsel-sel) { background: #e0effe; }
+.nsel-item.nsel-sel  { background: #dbeafe; }
+.nsel-radio   { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #93c5fd;
+                flex-shrink: 0; background: #fff; display: flex; align-items: center;
+                justify-content: center; transition: all .12s; }
+.nsel-item.nsel-sel .nsel-radio { background: var(--azul); border-color: var(--azul); }
+.nsel-item.nsel-sel .nsel-radio::after { content: ''; width: 6px; height: 6px;
+                background: #fff; border-radius: 50%; display: block; }
+.nsel-lbl     { font-size: 13px; font-weight: 700; color: var(--texto); flex: 1; }
+.nsel-item.nsel-sel .nsel-lbl { color: #1e40af; font-weight: 800; }

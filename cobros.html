@@ -590,6 +590,14 @@ async function init(){
     renderHeader({titulo:'Escuela de Pádel', subtitulo:'Cobros', icono:'icons/mensual.png', botonDerecho:null});
     renderNav('cobros');
   }
+
+  // ── Inicializar selects custom ──
+  nselInit('co-alumno');
+  nselInit('co-tipo');
+  nselInit('co-mes');
+  nselInit('co-forma');
+  nselInit('gen-mes');
+  nselInit('gen-anio');
 }
 init();
 </script>

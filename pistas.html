@@ -384,6 +384,11 @@ async function init(){
   await initStore();
   renderHeader({titulo:'Escuela de Pádel',subtitulo:'Pistas',icono:'icons/pistas.png',botonDerecho:null});
   await cargar();
+
+  // ── Inicializar selects custom ──
+  nselInit('se-mes');
+  nselInit('se-anio');
+  nselInit('se-pistas');
 }
 function abrirInfo() {
   openSheet('sh-info-pagina');

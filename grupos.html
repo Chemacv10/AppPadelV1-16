@@ -545,6 +545,11 @@ async function init() {
   chipRegistrarLista('monitores', _cfgMonitores);
   chipRegistrarLista('niveles',   _cfgNiveles);
   fillDropdowns();
+
+  // ── Inicializar selects custom ──
+  nselInit('filtro-nivel');
+  nselInit('filtro-pista');
+  nselInit('filtro-monitor');
 }
 
 function abrirInfo() {

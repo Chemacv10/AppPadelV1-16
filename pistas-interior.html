@@ -639,6 +639,11 @@ async function init() {
     renderNav('pistas');
     document.getElementById('main-pistas').innerHTML = '<div class="empty-state" style="padding:32px;text-align:center">Error al cargar la semana.<br><small style="color:#e05a5a">' + (e.message||'Error desconocido') + '</small><br><br><a href="pistas.html" class="btn">← Volver</a></div>';
   }
+
+  // ── Inicializar selects custom ──
+  nselInit('bl-tipo');
+  nselInit('bl-grupo');
+  nselInit('bl-monitor');
 }
 init();
 </script>
